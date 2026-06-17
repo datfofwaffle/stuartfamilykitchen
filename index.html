@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stuart Family Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --straw:    #F2E8D5;
+    --linen:    #EAD9BE;
+    --clay:     #C4622D;
+    --moss:     #4A5E3A;
+    --soil:     #5C3D1E;
+    --charcoal: #2A2016;
+    --stone:    #9A8C7A;
+    --white:    #FEFCF7;
+  }
+
+  body {
+    background-color: var(--straw);
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A882' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--charcoal);
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--linen);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    color: var(--stone);
+    font-size: 1rem;
+  }
+
+  .header-rule::before, .header-rule::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(to right, transparent, var(--linen), transparent);
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    color: var(--soil);
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  header h1 em {
+    color: var(--clay);
+    font-style: normal;
+  }
+
+  .header-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--stone);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--moss);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: var(--linen);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 13px 20px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+
+  nav a:last-child { border-right: none; }
+  nav a:hover { background: rgba(255,255,255,0.12); }
+
+  /* ── RECIPE OF THE WEEK ── */
+  .rotw {
+    background: var(--white);
+    border-top: 4px solid var(--clay);
+    border-bottom: 3px solid var(--linen);
+    padding: 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rotw::before {
+    content: '✦';
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: var(--linen);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .rotw::after {
+    content: '✦';
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: var(--linen);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .rotw-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rotw-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: var(--clay);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .rotw-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    color: var(--soil);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .rotw-inner p {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--stone);
+    margin-bottom: 14px;
+  }
+
+  .rotw-cta {
+    display: inline-block;
+    background: var(--moss);
+    color: var(--white);
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .rotw-cta:hover { background: #38472c; }
+
+  /* ── BANNER ── */
+  .banner {
+    background: var(--clay);
+    text-align: center;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner::before, .banner::after {
+    content: '✦';
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.25);
+  }
+  .banner::before { left: 32px; }
+  .banner::after { right: 32px; }
+
+  .banner p {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    color: var(--white);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* ── LAYOUT ── */
+  .site-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 20px 64px;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 44px;
+    align-items: start;
+  }
+
+  @media (max-width: 760px) {
+    .site-wrap { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .rotw::before, .rotw::after,
+    .banner::before, .banner::after { display: none; }
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--soil);
+    white-space: nowrap;
+  }
+
+  .section-head .rule {
+    flex: 1;
+    border: none;
+    border-top: 2px dashed var(--linen);
+  }
+
+  /* ── RECIPE CARDS ── */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+  }
+
+  .recipe-card {
+    background: var(--white);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--linen);
+    box-shadow: 3px 3px 0 var(--linen);
+  }
+
+  .recipe-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #C4A882;
+  }
+
+  .card-thumb {
+    height: 152px;
+    background: var(--linen);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+
+  .card-ribbon {
+    position: absolute;
+    top: 12px; left: 0;
+    background: var(--clay);
+    color: var(--white);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px 4px 10px;
+    clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
+  }
+
+  .card-body { padding: 16px 18px 18px; }
+
+  .card-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--soil);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .card-note {
+    font-family: 'Caveat', cursive;
+    font-size: 0.88rem;
+    color: var(--stone);
+    margin-bottom: 12px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-pill {
+    background: var(--straw);
+    border: 1px solid var(--linen);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--stone);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+  .sidebar-box {
+    background: var(--white);
+    border: 1px solid var(--linen);
+    border-radius: 2px;
+    padding: 20px 18px;
+    box-shadow: 3px 3px 0 var(--linen);
+  }
+
+  .sidebar-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--soil);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--linen);
+  }
+
+  .cat-list { list-style: none; }
+  .cat-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--straw);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.87rem;
+  }
+  .cat-list li:last-child { border: none; }
+  .cat-list a { color: var(--soil); text-decoration: none; transition: color 0.15s; }
+  .cat-list a:hover { color: var(--clay); }
+  .cat-count {
+    background: var(--straw);
+    border: 1px solid var(--linen);
+    border-radius: 12px;
+    padding: 1px 8px;
+    font-size: 0.7rem;
+    color: var(--stone);
+    font-weight: 600;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--linen);
+    border-radius: 2px;
+    background: var(--straw);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--clay); }
+  .search-box button {
+    margin-top: 10px;
+    width: 100%;
+    background: var(--moss);
+    color: var(--white);
+    border: none;
+    padding: 10px;
+    border-radius: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-box button:hover { background: #38472c; }
+
+  /* Coffee box */
+  .coffee-box {
+    background: var(--soil);
+    border-color: #3d2810;
+    text-align: center;
+  }
+
+  .coffee-box h3 { color: var(--linen); border-color: rgba(255,255,255,0.1); }
+
+  .coffee-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+  .coffee-box p {
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    color: var(--linen);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+
+  .coffee-box a {
+    display: inline-block;
+    background: var(--clay);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .coffee-box a:hover { background: #a5501f; }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,12,4,0.7);
+    z-index: 100;
+    overflow-y: auto;
+    padding: 40px 16px;
+  }
+  .modal-backdrop.open { display: block; }
+
+  .modal {
+    background: var(--white);
+    max-width: 680px;
+    margin: 0 auto;
+    border-radius: 2px;
+    border: 1px solid var(--linen);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .modal-header {
+    background: var(--soil);
+    padding: 30px 32px 24px;
+    position: relative;
+  }
+
+  .modal-header .eyebrow {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 8px;
+  }
+
+  .modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .modal-header .handnote {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--linen);
+    opacity: 0.75;
+  }
+
+  .modal-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 32px;
+    background: var(--clay);
+  }
+
+  .modal-pills span {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .modal-body { padding: 28px 32px 32px; }
+
+  .modal-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--clay);
+    margin: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-body h3::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--straw);
+    border-top: 2px dashed var(--linen);
+  }
+  .modal-body h3:first-child { margin-top: 0; }
+
+  .modal-body ul, .modal-body ol {
+    padding-left: 20px;
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+  .modal-body ol li { margin-bottom: 8px; }
+
+  .modal-footer {
+    background: var(--straw);
+    border-top: 2px dashed var(--linen);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .share-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.18s;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--stone);
+    color: var(--soil);
+  }
+  .btn-outline:hover { background: var(--soil); color: var(--white); border-color: var(--soil); }
+  .btn-coffee { background: var(--clay); color: var(--white); }
+  .btn-coffee:hover { background: #a5501f; }
+
+  .close-btn {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: var(--white);
+    font-size: 1.2rem;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--linen);
+    margin-bottom: 6px;
+  }
+  .footer-logo em { color: var(--clay); font-style: normal; }
+
+  footer p {
+    font-size: 0.78rem;
+    color: var(--stone);
+    margin-top: 8px;
+  }
+  footer a { color: var(--linen); text-decoration: none; }
+  footer a:hover { color: var(--clay); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-rule">✦ est. in Grandma's kitchen ✦</div>
+  <h1>Stuart <em>Family</em> Kitchen</h1>
+  <p class="header-sub">Handwritten recipes, made to be shared</p>
+</header>
+
+<nav>
+  <a href="#">All Recipes</a>
+  <a href="#">Breakfast</a>
+  <a href="#">Mains</a>
+  <a href="#">Sides & Soups</a>
+  <a href="#">Desserts</a>
+  <a href="#">Holiday</a>
+  <a href="#">Submit a Recipe</a>
+</nav>
+
+<!-- RECIPE OF THE WEEK -->
+<div class="rotw">
+  <div class="rotw-inner">
+    <div class="rotw-eyebrow">✦ Recipe of the Week ✦</div>
+    <h2>Grandma's Peach Pie</h2>
+    <p>From Grandma Stuart, circa 1962 — still the one everyone asks for.</p>
+    <button class="rotw-cta" onclick="openModal(2)">See the Recipe →</button>
+  </div>
+</div>
+
+
+<div class="banner">
+  <p>"Good food is the foundation of genuine happiness — and every recipe here has a story behind it."</p>
+</div>
+
+<div class="site-wrap">
+  <main>
+    <div class="section-head">
+      <h2>Family Favorites</h2>
+      <hr class="rule">
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-box search-box">
+      <h3>🔍 Find a Recipe</h3>
+      <input type="text" id="searchInput" placeholder="pot roast, peach pie…">
+      <button onclick="doSearch()">Search Recipes</button>
+    </div>
+
+    <div class="sidebar-box">
+      <h3>📂 Categories</h3>
+      <ul class="cat-list">
+        <li><a href="#">Breakfast & Brunch</a><span class="cat-count">4</span></li>
+        <li><a href="#">Mains</a><span class="cat-count">7</span></li>
+        <li><a href="#">Sides & Soups</a><span class="cat-count">5</span></li>
+        <li><a href="#">Desserts</a><span class="cat-count">6</span></li>
+        <li><a href="#">Holiday Specials</a><span class="cat-count">3</span></li>
+        <li><a href="#">Grandma's Originals</a><span class="cat-count">4</span></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-box coffee-box">
+      <div class="coffee-icon">☕</div>
+      <h3>Keep the Kitchen Going</h3>
+      <p>If these recipes made your table a little happier, consider buying us a coffee.</p>
+      <a href="https://www.buymeacoffee.com/tockbottom" target="_blank" rel="noopener">Buy Us a Coffee</a>
+    </div>
+  </aside>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="close-btn" onclick="closeModalDirect()">✕</button>
+    <div class="modal-header">
+      <div class="eyebrow" id="mTag"></div>
+      <h2 id="mTitle"></h2>
+      <div class="handnote" id="mNote"></div>
+    </div>
+    <div class="modal-pills" id="mMeta"></div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-footer">
+      <div class="share-btns">
+        <button class="btn btn-outline" onclick="copyLink()">🔗 Copy Link</button>
+        <button class="btn btn-outline" onclick="printRecipe()">🖨 Print</button>
+      </div>
+      <a href="https://www.buymeacoffee.com/tockbottom" target="_blank" class="btn btn-coffee">☕ Buy Us a Coffee</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Stuart <em>Family</em> Kitchen</div>
+  <p>Recipes passed down, shared with love &bull; <a href="https://www.buymeacoffee.com/tockbottom" target="_blank">Support us ☕</a></p>
+  <p style="margin-top:4px;">© Stuart Family Kitchen</p>
+</footer>
+
+<script>
+const RECIPES = [
+  {
+    id: 1, emoji: "🍲", tag: "Mains", title: "Sunday Pot Roast",
+    note: "Mom's go-to since 1987", time: "3 hrs 30 min", serves: "Serves 6", difficulty: "Easy",
+    ingredients: ["3–4 lb chuck roast","4 cloves garlic, minced","1 lb baby potatoes, halved","3 large carrots, cut into chunks","1 large onion, quartered","2 cups beef broth","1 tbsp Worcestershire sauce","2 tbsp olive oil","Salt, pepper, and thyme to taste"],
+    steps: ["Preheat oven to 300°F. Pat roast dry and season generously with salt and pepper.","Heat olive oil in a Dutch oven over high heat. Sear roast on all sides until deeply browned, about 3–4 minutes per side.","Remove roast. Sauté onion and garlic in the same pot for 2 minutes.","Add broth, Worcestershire, and thyme. Return roast to pot.","Surround with potatoes and carrots. Cover tightly and roast in oven for 3 hours.","Let rest 15 minutes before serving with the pan juices spooned over top."]
+  },
+  {
+    id: 2, emoji: "🥧", tag: "Desserts", title: "Grandma's Peach Pie",
+    note: "From Grandma Stuart, circa 1962", time: "1 hr 20 min", serves: "Serves 8", difficulty: "Medium",
+    ingredients: ["6 cups fresh peaches, peeled and sliced","¾ cup sugar","3 tbsp cornstarch","1 tsp cinnamon","¼ tsp nutmeg","1 tbsp lemon juice","2 tbsp butter, cut into small pieces","1 double pie crust (homemade or store-bought)"],
+    steps: ["Preheat oven to 425°F. Line a 9-inch pie dish with the bottom crust.","Combine peaches, sugar, cornstarch, cinnamon, nutmeg, and lemon juice. Toss gently.","Pour filling into the crust. Dot with butter.","Place top crust over filling. Crimp edges and cut 4 small slits to vent.","Bake at 425°F for 15 minutes, then reduce to 350°F and bake another 45–50 minutes until golden.","Cool at least 1 hour before slicing. Best served with a scoop of vanilla ice cream."]
+  },
+  {
+    id: 3, emoji: "🥞", tag: "Breakfast", title: "Dad's Buttermilk Pancakes",
+    note: "Saturday mornings were made for these", time: "25 min", serves: "Serves 4", difficulty: "Easy",
+    ingredients: ["2 cups all-purpose flour","2 cups buttermilk","2 large eggs","2 tbsp sugar","2 tsp baking powder","1 tsp baking soda","½ tsp salt","3 tbsp melted butter"],
+    steps: ["Whisk together flour, sugar, baking powder, baking soda, and salt in a large bowl.","In a separate bowl, beat eggs, then add buttermilk and melted butter.","Pour wet ingredients into dry and stir just until combined — lumps are fine, don't overmix.","Let batter rest 5 minutes while a griddle heats to medium.","Pour ¼ cup batter per pancake. Cook until bubbles form and edges look set, then flip.","Cook another 90 seconds. Serve immediately with real maple syrup."]
+  },
+  {
+    id: 4, emoji: "🍗", tag: "Mains", title: "Aunt Carol's Baked Chicken",
+    note: "The one dish requested at every gathering", time: "1 hr 10 min", serves: "Serves 4", difficulty: "Easy",
+    ingredients: ["4 bone-in, skin-on chicken thighs","1 tsp smoked paprika","1 tsp garlic powder","½ tsp onion powder","½ tsp dried oregano","¼ tsp cayenne pepper","Salt and black pepper to taste","2 tbsp olive oil","1 lemon, sliced"],
+    steps: ["Preheat oven to 400°F. Pat chicken dry with paper towels.","Mix all spices with olive oil to form a paste. Rub all over chicken, including under the skin.","Place chicken skin-side up in a baking dish. Tuck lemon slices around the pieces.","Bake uncovered for 40–45 minutes, until skin is deep golden and internal temp reaches 165°F.","Let rest 5 minutes before serving. Spoon pan drippings over the top."]
+  },
+  {
+    id: 5, emoji: "🍵", tag: "Sides & Soups", title: "Classic Tomato Bisque",
+    note: "Cold day comfort in a bowl", time: "45 min", serves: "Serves 4", difficulty: "Easy",
+    ingredients: ["2 cans (28 oz each) crushed tomatoes","1 medium onion, diced","4 cloves garlic, minced","2 cups chicken or vegetable broth","½ cup heavy cream","2 tbsp butter","1 tsp sugar","Salt, pepper, and fresh basil to taste"],
+    steps: ["Melt butter in a large pot over medium heat. Cook onion until soft, about 6 minutes.","Add garlic and cook 1 more minute.","Add tomatoes, broth, and sugar. Bring to a simmer and cook 20 minutes.","Blend until completely smooth using an immersion blender (or carefully in batches).","Stir in heavy cream and season with salt and pepper.","Serve hot with a swirl of cream and fresh basil leaves."]
+  },
+  {
+    id: 6, emoji: "🎂", tag: "Desserts", title: "Stuart Birthday Cake",
+    note: "Yellow cake with fudge frosting — no exceptions", time: "1 hr 30 min", serves: "Serves 12", difficulty: "Medium",
+    ingredients: ["2½ cups all-purpose flour","2 cups sugar","1 cup butter, softened","4 eggs","1 cup buttermilk","2 tsp vanilla extract","2½ tsp baking powder","½ tsp salt","Frosting: 1 cup butter, 3 cups powdered sugar, ½ cup cocoa, ¼ cup heavy cream, 1 tsp vanilla"],
+    steps: ["Preheat oven to 350°F. Grease and flour two 9-inch round cake pans.","Beat butter and sugar until light and fluffy, about 4 minutes. Add eggs one at a time.","Mix in vanilla. Alternately add flour mixture and buttermilk, beginning and ending with flour.","Divide batter between pans. Bake 30–35 minutes until a toothpick comes out clean.","Cool completely before frosting.","For frosting: beat butter until fluffy. Add cocoa, powdered sugar, cream, and vanilla. Beat until silky.","Frost between layers, then the outside. Decorate as you like."]
+  }
+];
+
+function renderCards(recipes) {
+  document.getElementById('recipeGrid').innerHTML = recipes.map(r => `
+    <div class="recipe-card" onclick="openModal(${r.id})">
+      <div class="card-thumb">
+        ${r.emoji}
+        <div class="card-ribbon">${r.tag}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${r.title}</div>
+        <div class="card-note">${r.note}</div>
+        <div class="card-meta">
+          <span class="card-pill">⏱ ${r.time}</span>
+          <span class="card-pill">👥 ${r.serves}</span>
+          <span class="card-pill">${r.difficulty}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id) {
+  const r = RECIPES.find(x => x.id === id);
+  document.getElementById('mTag').textContent = r.tag;
+  document.getElementById('mTitle').textContent = r.title;
+  document.getElementById('mNote').textContent = r.note;
+  document.getElementById('mMeta').innerHTML =
+    `<span>⏱ ${r.time}</span><span>👥 ${r.serves}</span><span>⭐ ${r.difficulty}</span>`;
+  document.getElementById('mBody').innerHTML = `
+    <h3>Ingredients</h3>
+    <ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+    <h3>Instructions</h3>
+    <ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!')); }
+function printRecipe() { window.print(); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = RECIPES.filter(r =>
+    r.title.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)
+  );
+  renderCards(filtered.length ? filtered : RECIPES);
+}
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+renderCards(RECIPES);
+</script>
+</body>
+</html>
