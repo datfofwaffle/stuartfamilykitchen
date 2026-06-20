@@ -100,6 +100,103 @@
 
   nav a:last-child { border-right: none; }
   nav a:hover { background: rgba(255,255,255,0.12); }
+  nav a.active { background: rgba(255,255,255,0.2); color: var(--white); }
+
+  /* ── SUBMIT MODAL ── */
+  .submit-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,12,4,0.7);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 40px 16px;
+  }
+  .submit-modal-backdrop.open { display: block; }
+
+  .submit-modal {
+    background: var(--white);
+    max-width: 580px;
+    margin: 0 auto;
+    border-radius: 2px;
+    border: 1px solid var(--linen);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .submit-modal .modal-header { background: var(--moss); }
+
+  .submit-form { padding: 28px 32px 32px; }
+
+  .form-row { margin-bottom: 18px; }
+
+  .form-row label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    color: var(--soil);
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .form-row input,
+  .form-row textarea,
+  .form-row select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--linen);
+    border-radius: 2px;
+    background: var(--straw);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-row input:focus,
+  .form-row textarea:focus,
+  .form-row select:focus { border-color: var(--clay); }
+
+  .form-hint {
+    font-size: 0.75rem;
+    color: var(--stone);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .form-row-half {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .submit-footer {
+    background: var(--straw);
+    border-top: 2px dashed var(--linen);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .submit-footer p {
+    font-size: 0.78rem;
+    color: var(--stone);
+    font-style: italic;
+  }
+
+  .btn-submit {
+    background: var(--moss);
+    color: var(--white);
+    padding: 10px 22px;
+  }
+  .btn-submit:hover { background: #38472c; }
 
   /* ── RECIPE OF THE WEEK ── */
   .rotw {
@@ -618,25 +715,25 @@
 <body>
 
 <header>
-  <div class="header-rule">✦ est. in Grandma's kitchen ✦</div>
+  <div class="header-rule">✦ est. in Nana's kitchen ✦</div>
   <h1>Stuart <em>Family</em> Kitchen</h1>
   <p class="header-sub">Handwritten recipes, made to be shared</p>
 </header>
 
 <nav>
-  <a href="#">All Recipes</a>
-  <a href="#">Breakfast</a>
-  <a href="#">Mains</a>
-  <a href="#">Sides & Soups</a>
-  <a href="#">Desserts</a>
-  <a href="#">Holiday</a>
-  <a href="#">Submit a Recipe</a>
+  <a href="#" class="nav-link active" data-cat="all">All Recipes</a>
+  <a href="#" class="nav-link" data-cat="Breakfast">Breakfast</a>
+  <a href="#" class="nav-link" data-cat="Mains">Mains</a>
+  <a href="#" class="nav-link" data-cat="Sides & Soups">Sides &amp; Soups</a>
+  <a href="#" class="nav-link" data-cat="Desserts">Desserts</a>
+  <a href="#" class="nav-link" data-cat="Holiday">Holiday</a>
+  <a href="#" id="submitNavBtn">Submit a Recipe</a>
 </nav>
 
 <!-- RECIPE OF THE WEEK -->
 <div class="rotw">
   <div class="rotw-inner">
-    <div class="rotw-eyebrow">✦ Recipe of the Week ✦</div>
+    <div class="rotw-eyebrow">✦ Recipe Spotlight ✦</div>
     <h2>Grandma's Peach Pie</h2>
     <p>From Grandma Stuart, circa 1962 — still the one everyone asks for.</p>
     <button class="rotw-cta" onclick="openModal(2)">See the Recipe →</button>
@@ -667,12 +764,12 @@
     <div class="sidebar-box">
       <h3>📂 Categories</h3>
       <ul class="cat-list">
-        <li><a href="#">Breakfast & Brunch</a><span class="cat-count">4</span></li>
-        <li><a href="#">Mains</a><span class="cat-count">7</span></li>
-        <li><a href="#">Sides & Soups</a><span class="cat-count">5</span></li>
-        <li><a href="#">Desserts</a><span class="cat-count">6</span></li>
-        <li><a href="#">Holiday Specials</a><span class="cat-count">3</span></li>
-        <li><a href="#">Grandma's Originals</a><span class="cat-count">4</span></li>
+        <li><a href="#" class="cat-link" data-cat="all">All Recipes</a><span class="cat-count">6</span></li>
+        <li><a href="#" class="cat-link" data-cat="Breakfast">Breakfast &amp; Brunch</a><span class="cat-count">1</span></li>
+        <li><a href="#" class="cat-link" data-cat="Mains">Mains</a><span class="cat-count">2</span></li>
+        <li><a href="#" class="cat-link" data-cat="Sides & Soups">Sides &amp; Soups</a><span class="cat-count">1</span></li>
+        <li><a href="#" class="cat-link" data-cat="Desserts">Desserts</a><span class="cat-count">2</span></li>
+        <li><a href="#" class="cat-link" data-cat="Holiday">Holiday Specials</a><span class="cat-count">0</span></li>
       </ul>
     </div>
 
@@ -702,6 +799,68 @@
         <button class="btn btn-outline" onclick="printRecipe()">🖨 Print</button>
       </div>
       <a href="https://www.buymeacoffee.com/tockbottom" target="_blank" class="btn btn-coffee">☕ Buy Us a Coffee</a>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT RECIPE MODAL -->
+<div class="submit-modal-backdrop" id="submitBackdrop" onclick="closeSubmit(event)">
+  <div class="submit-modal">
+    <button class="close-btn" onclick="closeSubmitDirect()">✕</button>
+    <div class="modal-header">
+      <div class="eyebrow">Share with the Family</div>
+      <h2>Submit a Recipe</h2>
+      <div class="handnote">We'll review it and add it to the kitchen 🍴</div>
+    </div>
+    <div class="submit-form">
+      <div class="form-row">
+        <label>Recipe Name *</label>
+        <input type="text" id="sub-title" placeholder="e.g. Nana's Apple Crisp">
+      </div>
+      <div class="form-row-half">
+        <div>
+          <label>Category *</label>
+          <select id="sub-cat">
+            <option value="">Select one…</option>
+            <option>Breakfast</option>
+            <option>Mains</option>
+            <option>Sides & Soups</option>
+            <option>Desserts</option>
+            <option>Holiday</option>
+          </select>
+        </div>
+        <div>
+          <label>Your Name</label>
+          <input type="text" id="sub-name" placeholder="e.g. Aunt Carol">
+        </div>
+      </div>
+      <div class="form-row-half">
+        <div>
+          <label>Prep + Cook Time</label>
+          <input type="text" id="sub-time" placeholder="e.g. 1 hr 30 min">
+        </div>
+        <div>
+          <label>Serves</label>
+          <input type="text" id="sub-serves" placeholder="e.g. Serves 6">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Ingredients *</label>
+        <textarea id="sub-ingredients" rows="5" placeholder="List each ingredient on a new line&#10;e.g. 2 cups flour&#10;1 tsp salt"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Instructions *</label>
+        <textarea id="sub-steps" rows="6" placeholder="List each step on a new line&#10;e.g. Preheat oven to 350°F…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>A little story (optional)</label>
+        <input type="text" id="sub-note" placeholder="e.g. Grandma made this every Thanksgiving">
+        <div class="form-hint">This shows up as the little handwritten note under the recipe title.</div>
+      </div>
+    </div>
+    <div class="submit-footer">
+      <p>Opens your email app with the recipe pre-filled.</p>
+      <button class="btn btn-submit" onclick="sendRecipeEmail()">Send to Kitchen →</button>
     </div>
   </div>
 </div>
@@ -752,8 +911,57 @@ const RECIPES = [
   }
 ];
 
+// ── FILTERING ──
+let currentCat = 'all';
+
+function filterRecipes(cat) {
+  currentCat = cat;
+  const filtered = cat === 'all' ? RECIPES : RECIPES.filter(r => r.tag === cat);
+  const heading = cat === 'all' ? 'Family Favorites' : cat;
+  document.querySelector('.section-head h2').textContent = heading;
+  renderCards(filtered.length ? filtered : []);
+
+  // update nav active state
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.dataset.cat === cat);
+  });
+
+  // scroll to recipes on mobile
+  if (window.innerWidth < 760) {
+    document.querySelector('.site-wrap').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Nav links
+document.querySelectorAll('.nav-link').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    filterRecipes(a.dataset.cat);
+  });
+});
+
+// Sidebar category links
+document.querySelectorAll('.cat-link').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    filterRecipes(a.dataset.cat);
+  });
+});
+
+// Submit nav button
+document.getElementById('submitNavBtn').addEventListener('click', e => {
+  e.preventDefault();
+  openSubmit();
+});
+
+// ── RENDER ──
 function renderCards(recipes) {
-  document.getElementById('recipeGrid').innerHTML = recipes.map(r => `
+  const grid = document.getElementById('recipeGrid');
+  if (!recipes.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--stone);font-style:italic;">No recipes in this category yet — check back soon!</div>`;
+    return;
+  }
+  grid.innerHTML = recipes.map(r => `
     <div class="recipe-card" onclick="openModal(${r.id})">
       <div class="card-thumb">
         ${r.emoji}
@@ -772,6 +980,7 @@ function renderCards(recipes) {
   `).join('');
 }
 
+// ── RECIPE MODAL ──
 function openModal(id) {
   const r = RECIPES.find(x => x.id === id);
   document.getElementById('mTag').textContent = r.tag;
@@ -796,16 +1005,69 @@ function closeModalDirect() {
   document.getElementById('modalBackdrop').classList.remove('open');
   document.body.style.overflow = '';
 }
-function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!')); }
-function printRecipe() { window.print(); }
+
+// ── SUBMIT MODAL ──
+function openSubmit() {
+  document.getElementById('submitBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSubmit(e) {
+  if (e.target === document.getElementById('submitBackdrop')) closeSubmitDirect();
+}
+function closeSubmitDirect() {
+  document.getElementById('submitBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function sendRecipeEmail() {
+  const title       = document.getElementById('sub-title').value.trim();
+  const cat         = document.getElementById('sub-cat').value;
+  const name        = document.getElementById('sub-name').value.trim();
+  const time        = document.getElementById('sub-time').value.trim();
+  const serves      = document.getElementById('sub-serves').value.trim();
+  const ingredients = document.getElementById('sub-ingredients').value.trim();
+  const steps       = document.getElementById('sub-steps').value.trim();
+  const note        = document.getElementById('sub-note').value.trim();
+
+  if (!title || !cat || !ingredients || !steps) {
+    alert('Please fill in the recipe name, category, ingredients, and instructions before submitting.');
+    return;
+  }
+
+  const subject = encodeURIComponent(`Recipe Submission: ${title}`);
+  const body = encodeURIComponent(
+`New recipe submitted for Stuart Family Kitchen!
+
+RECIPE NAME: ${title}
+CATEGORY: ${cat}${name ? '\nSUBMITTED BY: ' + name : ''}${time ? '\nTIME: ' + time : ''}${serves ? '\nSERVES: ' + serves : ''}${note ? '\nSTORY/NOTE: ' + note : ''}
+
+INGREDIENTS:
+${ingredients}
+
+INSTRUCTIONS:
+${steps}
+`);
+
+  window.location.href = `mailto:datfofwaffle@gmail.com?subject=${subject}&body=${body}`;
+}
+
+// ── SEARCH ──
 function doSearch() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q) { renderCards(RECIPES); return; }
   const filtered = RECIPES.filter(r =>
-    r.title.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)
+    r.title.toLowerCase().includes(q) ||
+    r.tag.toLowerCase().includes(q) ||
+    r.note.toLowerCase().includes(q)
   );
-  renderCards(filtered.length ? filtered : RECIPES);
+  document.querySelector('.section-head h2').textContent = `Search: "${q}"`;
+  renderCards(filtered);
 }
 document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!')); }
+function printRecipe() { window.print(); }
+
 renderCards(RECIPES);
 </script>
 </body>
